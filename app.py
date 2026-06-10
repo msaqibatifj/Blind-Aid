@@ -197,14 +197,8 @@ import queue
 import json
 import threading
 import time
-from pyngrok import ngrok, conf  # <--- NEW IMPORT
 
 app = Flask(__name__)
-
-# ================= CONFIGURATION =================
-# PASTE YOUR NGROK AUTH TOKEN HERE
-NGROK_AUTH_TOKEN = "36fbJuBD0NblaCf4ZyHbMt5eKFC_4HHh3q4Jo3CZ1x8WnCj9v" 
-# =================================================
 
 # Load YOLOv8 model
 print("Loading YOLOv8 model...")
@@ -423,16 +417,8 @@ def detector_stop():
 
 
 if __name__ == '__main__':
-    # 1. Kill any existing ngrok tunnels (prevents "port in use" errors on restart)
-    ngrok.kill()
-
-    # 2. Set the Auth Token
-    conf.get_default().auth_token = NGROK_AUTH_TOKEN
+    print("🚀 Starting Blind-Aid locally on http://localhost:5000")
+    print("   Access the app at: http://localhost:5000")
+    print("   For public access, run: cloudflared tunnel --url http://localhost:5000")
     
-    # 3. Open a tunnel to port 5000
-    public_url = ngrok.connect(5000).public_url
-    print(f"🚀 YOUR APP IS PUBLICLY AVAILABLE AT: {public_url}")
-    print(f"   (Share this link to access the app remotely)")
-
-    # 4. Run Flask (Turn off reloader to prevent ngrok from starting twice)
-    app.run(host='0.0.0.0', port=5000, debug=True, use_reloader=False)
+    app.run(host='0.0.0.0', port=5000, debug=True)

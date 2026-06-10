@@ -10,7 +10,7 @@
 - **Live Video Streaming** — Streams the annotated webcam feed as MJPEG directly in the browser.
 - **Server-Sent Events (SSE)** — Pushes newly detected object names to all connected clients instantly.
 - **Detection Statistics** — REST endpoints expose frame counts and detection totals.
-- **ngrok Tunnel** — Optionally exposes the local server publicly via ngrok for remote access or demos.
+- **Local Development** — Runs locally on `http://localhost:5000` with optional public tunneling via Cloudflare Tunnel.
 - **Vercel-ready** — Includes `vercel.json` for straightforward cloud deployment.
 
 ---
@@ -44,7 +44,7 @@ Blind-Aid/
 
 - Python 3.9+
 - A webcam connected to the host machine
-- *(Optional)* An [ngrok](https://ngrok.com/) account and auth token for remote access
+- *(Optional)* [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/) for public tunneling (no account required)
 
 ### Installation
 
@@ -77,15 +77,16 @@ python app.py
 Open your browser and navigate to `http://localhost:5000`.
 
 > **Note:** If `best.pt` is not found, the app automatically downloads and uses `yolov8n.pt` as a fallback.
-### Using ngrok (optional)
+### Public Access (Optional)
 
-To expose the app publicly, paste your ngrok auth token into `app.py`:
+For public access without ngrok, use Cloudflare Tunnel (free, no account required):
 
-```python
-NGROK_AUTH_TOKEN = "your_ngrok_token_here"
+```bash
+# Install cloudflared, then:
+cloudflared tunnel --url http://localhost:5000
 ```
 
-When `python app.py` is run directly, ngrok will start automatically and print the public URL.
+This will give you a public `https://*.trycloudflare.com` URL.
 
 ---
 
@@ -123,7 +124,7 @@ When `python app.py` is run directly, ngrok will start automatically and print t
 | Object Detection | [Ultralytics YOLOv8](https://github.com/ultralytics/ultralytics) |
 | Computer Vision | [OpenCV](https://opencv.org/) |
 | Deep Learning Runtime | [PyTorch](https://pytorch.org/) |
-| Tunneling | [pyngrok](https://pyngrok.readthedocs.io/) |
+| Tunneling | [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/) (optional) |
 | Frontend | HTML5, CSS3, Vanilla JavaScript |
 | Deployment | [Vercel](https://vercel.com/) |
 
@@ -138,7 +139,7 @@ npm i -g vercel
 vercel
 ```
 
-> **Note:** Live webcam streaming and ngrok tunneling are not available in serverless environments. For full functionality, run the app locally or on a machine with a webcam.
+> **Note:** Live webcam streaming is not available in serverless environments. For full functionality, run the app locally or on a machine with a webcam.
 ---
 
 ## 📬 Contact
